@@ -33,6 +33,7 @@ export const PROJECTS: ProjectItem[] = [
     stack: ["FastAPI", "React.js", "LangGraph", "ChromaDB", "SQLite", "Python", "Sentence Transformers", "Scikit-Learn", "SHAP", "Pydantic"],
     metrics: ["100% auditable evidence-based reasoning", "FastAPI orchestration with <500ms latency", "Hybrid RAG semantic + BM25 keyword search"],
     github: "https://github.com/MUKESH-KUMAR-BOOMINATHAN/multi-agent-insurance-claims-investigation-assistant",
+    demo: "https://multi-agent-insurance-claims-invest.vercel.app/#analytics",
     architectureFlow: [
       "1. Intake Node: Formulates claims structures and runs Pydantic schema validation.",
       "2. Fraud Detection: Triggers Scikit-Learn classifiers and SHAP values computation.",
