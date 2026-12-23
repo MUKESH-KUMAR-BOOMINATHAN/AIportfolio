@@ -8,7 +8,7 @@ import { PROJECTS } from "@/data/projects";
 import AnimatedCounter from "@/components/ui/AnimatedCounter";
 
 const STATS = [
-  { to: PROJECTS.length, suffix: "", decimals: 0, label: "Projects shipped" },
+  { to: PROJECTS.length, suffix: "", decimals: 0, label: "Projects" },
   { to: 2, suffix: "", decimals: 0, label: "Internships" },
   { to: 8.32, suffix: "", decimals: 2, label: "CGPA" },
 ];
@@ -36,7 +36,7 @@ export default function About() {
               aria-hidden
               className="absolute -left-2 top-[6%] font-heading font-black uppercase leading-none tracking-tighter text-transparent text-[7.5rem] sm:text-[9rem] lg:text-[10rem] [-webkit-text-stroke:2px_rgba(255,255,255,0.35)] group-hover:[-webkit-text-stroke:2px_rgba(255,255,255,0.7)] transition-all duration-500 select-none"
             >
-              Trust
+              Hello
             </span>
             <div aria-hidden className="absolute inset-0 bg-grid opacity-40" />
             <Image
@@ -59,20 +59,23 @@ export default function About() {
           className="w-full lg:w-7/12 space-y-10"
         >
           <div className="space-y-6">
-            <p className="text-xs font-black uppercase tracking-[0.3em] text-accent">01 — About</p>
+            <p className="text-xs font-black uppercase tracking-[0.3em] text-accent">01 — Introduction</p>
             <h2 className="text-5xl md:text-7xl font-heading font-black uppercase tracking-tighter leading-[0.95]">
-              Engineering <br /> <span className="text-accent">Trust</span>
+              About <span className="text-accent">me</span>
             </h2>
             <p className="text-muted text-base md:text-lg leading-relaxed font-medium max-w-2xl">
-              My journey into programming started in college when I got tired of manually renaming hundreds of event
-              photos and wrote a python script to do it. That small win opened my eyes to the power of automation and
-              backend engineering.
+              I’m Mukesh, a software developer based in Chennai. In college, I wrote a Python script
+              because I was tired of renaming hundreds of event photos by hand. I still like building
+              things that make everyday tasks a little easier.
             </p>
             <p className="text-muted text-base md:text-lg leading-relaxed font-medium max-w-2xl">
-              During my internship at Prodapt Solutions, I designed a LangGraph platform for claims anomaly analysis.
-              Seeing how safety policies and explainable models can make AI agent decisions fully auditable changed the
-              way I think about engineering. It&apos;s not just about getting the LLM to output a response; it&apos;s
-              about building a system that teams can actually trust.
+              I built Cashthenics for my roommate so he could see how much he could spend each day
+              after paying rent and mess fees. When he tried it, he asked, “Can I see my numbers
+              without internet?” While testing offline access, I found a bug that erased the data as soon as I saved it.
+            </p>
+            <p className="text-muted text-base md:text-lg leading-relaxed font-medium max-w-2xl">
+              I’m also happy behind a mic. In college, I hosted College Day and Pongal celebrations,
+              debated at Milan and wrote a script for the stage.
             </p>
           </div>
 

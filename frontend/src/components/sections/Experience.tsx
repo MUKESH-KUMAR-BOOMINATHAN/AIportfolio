@@ -18,10 +18,10 @@ export default function Experience() {
           className="mb-16 border-b-2 border-white/20 pb-8 flex flex-col md:flex-row md:items-end justify-between gap-6"
         >
           <h2 className="text-5xl md:text-7xl font-heading font-black uppercase tracking-tighter">
-            Industry <br /> <span className="text-accent">Experience</span>
+            Work <br /> <span className="text-accent">Experience</span>
           </h2>
           <p className="text-muted max-w-sm text-sm uppercase font-bold tracking-widest leading-relaxed">
-            Building scalable AI platforms and enterprise full-stack applications in production environments.
+            I started with product pages and APIs at CurrentEdge. At Prodapt, I built a tool to help review insurance claims.
           </p>
         </motion.div>
 

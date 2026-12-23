@@ -16,12 +16,9 @@ export const EXPERIENCES: ExperienceItem[] = [
     period: "Feb 2026 – June 2026",
     type: "Internship",
     description: [
-      "Completed intensive corporate training in Python, SQL, OOP, and software engineering best practices as part of an FDE (Forward Deployed Engineer) track.",
-      "Developed an LLM-powered Insurance Claims Investigation Platform (capstone project) using Python, FastAPI, LangGraph, ChromaDB, and SQLite to automate claim analysis and fraud investigation.",
-      "Designed a multi-step LLM agent workflow using LangGraph, orchestrating claim intake, fraud detection, similar-claim retrieval, risk assessment, and explainable AI recommendation generation.",
-      "Built a hybrid Retrieval-Augmented Generation (RAG) pipeline using Sentence Transformers embeddings stored in ChromaDB, combining semantic and keyword search for historical claim retrieval.",
-      "Integrated a Scikit-learn fraud-risk prediction model (Random Forest with SHAP explainability) into the LLM workflow to support evidence-based, auditable claim decisions.",
-      "Architected REST APIs (FastAPI, Pydantic, SQLAlchemy) to orchestrate LLM agent calls, claim CRUD operations, and investigation report generation, following Agile SDLC practices with Git version control."
+      "My training at Prodapt covered Python, SQL and object-oriented programming. For my capstone, I built ClaimGuard, an assistant for insurance investigators.",
+      "If a claim gets a high fraud score, what should the investigator check first? I used SHAP to show which details influenced the score and built a search tool to find similar claims.",
+      "I wrote the FastAPI endpoints for submitting claims and generating reports. I used LangGraph to bring the score, past cases and a suggested next step into one report for the investigator."
     ],
     tech: ["Python", "FastAPI", "LangGraph", "ChromaDB", "SQLite", "Scikit-Learn"]
   },
@@ -32,10 +29,9 @@ export const EXPERIENCES: ExperienceItem[] = [
     period: "May 2025 – June 2025",
     type: "Internship",
     description: [
-      "Developed backend modules using Node.js and Express.js for enterprise web applications.",
-      "Engineered adaptive frontend interfaces and product views utilizing Next.js and Material UI for direct deployment to the live production environment.",
-      "Architected and implemented REST APIs, performing comprehensive testing and validation using Postman.",
-      "Utilized Git for version control within Agile workflows and deployed production-ready features directly to the live environment."
+      "I worked on both sides of a web app. I built product pages in Next.js and Material UI and wrote REST APIs with Node.js and Express.",
+      "I tested the APIs in Postman so I could see exactly what data each request returned. On the frontend, I worked on how the product pages looked on different screen sizes.",
+      "I helped deploy the pages and API changes to the live site."
     ],
     tech: ["Node.js", "Express.js", "Next.js", "Material UI", "REST APIs", "Postman", "Git"]
   }
