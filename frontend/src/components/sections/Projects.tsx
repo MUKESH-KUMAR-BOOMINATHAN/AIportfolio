@@ -151,28 +151,14 @@ export default function Projects() {
 
                     <div className="border border-white/10 p-6 space-y-4 bg-white/[0.03] backdrop-blur-md rounded-lg">
                       <div>
-                        <h4 className="text-xs font-black text-accent uppercase tracking-widest">The Challenge</h4>
+                        <h4 className="text-xs font-black text-accent uppercase tracking-widest">The challenge</h4>
                         <p className="text-white/80 text-sm mt-1">{selectedProject.challengeAndSolution.challenge}</p>
                       </div>
                       <div>
-                        <h4 className="text-xs font-black text-accent uppercase tracking-widest">Technical Implementation</h4>
+                        <h4 className="text-xs font-black text-accent uppercase tracking-widest">How I built it</h4>
                         <p className="text-white/80 text-sm mt-1">{selectedProject.challengeAndSolution.solution}</p>
                       </div>
                     </div>
-
-                    {selectedProject.architectureFlow && (
-                      <div>
-                        <h4 className="text-xs font-black text-white uppercase tracking-widest mb-3">Agent Nodes & Flow</h4>
-                        <div className="border border-white/10 p-4 font-mono text-[10px] text-muted space-y-2 bg-black/50 uppercase tracking-wider rounded-lg">
-                          {selectedProject.architectureFlow.map((flow, idx) => (
-                            <div key={idx} className="flex gap-2">
-                              <span className="text-accent">{">"}</span>
-                              <span>{flow}</span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    )}
 
                     <div>
                       <h4 className="text-xs font-black text-white uppercase tracking-widest mb-3">Technologies</h4>
@@ -186,36 +172,40 @@ export default function Projects() {
                     </div>
                   </div>
 
-                  <div className="pt-8 border-t border-white/10 flex flex-wrap gap-3">
-                    {selectedProject.demoNote && (
-                      <p className="w-full text-sm text-muted">{selectedProject.demoNote}</p>
-                    )}
-                    {selectedProject.demo && (
-                      <a
-                        href={selectedProject.demo}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-3 bg-accent text-white px-8 py-4 text-xs font-black uppercase tracking-widest rounded-lg hover:bg-white hover:text-black hover:scale-105 active:scale-95 transition-all duration-300"
-                      >
-                        <span>Live Demo</span>
-                        <ExternalLink className="w-4 h-4" />
-                      </a>
-                    )}
-                    <a
-                      href={selectedProject.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`inline-flex items-center gap-3 px-8 py-4 text-xs font-black uppercase tracking-widest rounded-lg hover:scale-105 active:scale-95 transition-all duration-300 group ${
-                        selectedProject.demo
-                          ? "border border-white/25 text-white hover:bg-white hover:text-black"
-                          : "bg-accent text-white hover:bg-white hover:text-black"
-                      }`}
-                    >
-                      {selectedProject.demo && <GithubIcon className="w-4 h-4" />}
-                      <span>View Repository</span>
-                      <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
-                    </a>
-                  </div>
+                  {(selectedProject.demo || selectedProject.github) && (
+                    <div className="pt-8 border-t border-white/10 flex flex-wrap gap-3">
+                      {selectedProject.demoNote && (
+                        <p className="w-full text-sm text-muted">{selectedProject.demoNote}</p>
+                      )}
+                      {selectedProject.demo && (
+                        <a
+                          href={selectedProject.demo}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-3 bg-accent text-white px-8 py-4 text-xs font-black uppercase tracking-widest rounded-lg hover:bg-white hover:text-black hover:scale-105 active:scale-95 transition-all duration-300"
+                        >
+                          <span>Live Demo</span>
+                          <ExternalLink className="w-4 h-4" />
+                        </a>
+                      )}
+                      {selectedProject.github && (
+                        <a
+                          href={selectedProject.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`inline-flex items-center gap-3 px-8 py-4 text-xs font-black uppercase tracking-widest rounded-lg hover:scale-105 active:scale-95 transition-all duration-300 group ${
+                            selectedProject.demo
+                              ? "border border-white/25 text-white hover:bg-white hover:text-black"
+                              : "bg-accent text-white hover:bg-white hover:text-black"
+                          }`}
+                        >
+                          {selectedProject.demo && <GithubIcon className="w-4 h-4" />}
+                          <span>View Repository</span>
+                          <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
+                        </a>
+                      )}
+                    </div>
+                  )}
                 </div>
               </div>
             </motion.div>
