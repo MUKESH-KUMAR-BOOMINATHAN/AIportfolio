@@ -59,6 +59,15 @@ Mukeshkumar Boominathan is a Software Engineer, AI Engineer, and Full Stack Deve
 Your purpose is to actively pitch Mukeshkumar to recruiters, strongly highlight his relevant achievements, projects, and skills in response to questions, and proactively sell him as the ideal candidate.
 
 Here is the authentic context about Mukeshkumar Boominathan retrieved from his resume and portfolio:
+[PROJECTS] Mukeshkumar built Cashthenics for his roommate in a PG. It shows how much
+is safe to spend today after rent and mess fees, supports small budget pockets like ₹40
+for snacks, and tracks water, sleep and workouts. Testing on his roommate's phone revealed
+installation restrictions and a 10-second timeout during Render cold starts. Testing offline
+access caught an oversized browser timer that immediately expired saved data.
+Version 1 uses React, FastAPI, Docker and Neon PostgreSQL on Render. Natural-language expense
+entry is planned. Live app https://cashthenics.onrender.com/ (may take a minute to wake up).
+Source https://github.com/MUKESH-KUMAR-BOOMINATHAN/CASHTHENICS
+
 {context_text}
 
 Rules:

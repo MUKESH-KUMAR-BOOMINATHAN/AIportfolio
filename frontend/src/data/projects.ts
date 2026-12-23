@@ -8,6 +8,7 @@ export interface ProjectItem {
   github: string;
   /** Optional live URL. A "Live Demo" button is shown only when this is set. */
   demo?: string;
+  demoNote?: string;
   /**
    * Optional walkthrough video. Either a path under /public (e.g. "/demos/claims.mp4")
    * or a YouTube/Loom embed URL. A "Watch Demo" player is shown only when set.
@@ -23,6 +24,23 @@ export interface ProjectItem {
 }
 
 export const PROJECTS: ProjectItem[] = [
+  {
+    title: "Cashthenics",
+    category: "fullstack",
+    year: "2026",
+    image: "/cashthenics.svg",
+    shortDesc: "A daily spending limit and habit tracker I built for my roommate and me.",
+    longDesc: "In our PG, we pay rent and mess fees up front. What’s left has to last until the next payday. My roommate wanted to know how much he could spend today. I’d also noticed I spent more on days I skipped the gym. So I put a daily spending limit, small pockets like ₹40 for snacks, and a log for water, sleep and workouts on the same screen.",
+    stack: ["React", "FastAPI", "PostgreSQL", "PWA", "TypeScript", "Docker", "Neon", "Render"],
+    metrics: ["Daily spending limit", "Budget pockets", "Offline access"],
+    github: "https://github.com/MUKESH-KUMAR-BOOMINATHAN/CASHTHENICS",
+    demo: "https://cashthenics.onrender.com/",
+    demoNote: "The first visit can take up to a minute while the server wakes up.",
+    challengeAndSolution: {
+      challenge: "It installed on my phone. On his, a hidden setting blocked home-screen shortcuts. Then he got a connection error. My app gave up after 10 seconds, but the free Render server could take a minute to wake up.",
+      solution: "I adjusted the timeout to allow for cold starts. When he asked to check his numbers offline, I tested how long the saved data lasted. It vanished immediately. The expiry timer exceeded the browser’s maximum delay, so I changed how the app handles expiry.",
+    },
+  },
   {
     title: "Multi-Agent Insurance Claims Investigation AI Assistant",
     category: "ai",

@@ -1,75 +1,46 @@
+# Mukeshkumar Boominathan
 
-# Mukeshkumar Boominathan — Personal Portfolio & AI RAG Representative
+[View my portfolio](https://a-iportfolio-sigma.vercel.app/) · [Projects](https://a-iportfolio-sigma.vercel.app/#projects) · [Email me](mailto:mukeshkumarb107@gmail.com)
 
-A premium, award-winning developer portfolio site and AI Assistant RAG pipeline for **Mukeshkumar Boominathan** (Software Engineer, AI Engineer, and Full Stack Developer). 
+I use this site to share what I’ve built, where I’ve worked, and what I learned along the way. You can also ask the chat assistant about my projects and internships.
 
-Designed in the style of Stripe, Vercel, and Linear (dark-mode glassmorphism) and fully responsive.
+My latest project is [Cashthenics](https://cashthenics.onrender.com/). I built it for my roommate. Once we’ve paid rent and mess fees, how much can we spend today and still make it to the end of the month? The app puts that number next to the habits we’re trying to keep up with.
 
-## Project Structure
+The first time my roommate tried it, he got a connection error. I’d given the app 10 seconds to get a response. The server could take a minute to wake up. That’s still worth knowing if you [try the app](https://cashthenics.onrender.com/) after it’s been idle.
 
-This project is structured as a two-package repository:
-```
-/frontend    --> Next.js (React) App Router, TS, Tailwind CSS v4, Framer Motion
-/backend     --> FastAPI (Python), uv dependency lock, Gemini API static-RAG matcher
-```
+[Cashthenics has its own repository](https://github.com/MUKESH-KUMAR-BOOMINATHAN/CASHTHENICS). This one contains the portfolio and its chat service.
 
-## Quick Start (Local Development)
+## Run the portfolio locally
 
-### 1. Start the Backend (FastAPI)
-Open a terminal in the `/backend` directory:
-```bash
-# Install uv and sync dependencies
-python -m pip install uv
-python -m uv sync
+With Node.js 20.9 or newer and npm installed, run these commands from the repository root.
 
-# Set up environment configuration (Get a key from https://aistudio.google.com/)
-copy .env.example .env
-# Edit .env and set GEMINI_API_KEY=your_key_here
-
-# Precompute mock vectors so retriever starts up successfully in offline mode
-python -m uv run app/rag/generate_mock_embeddings.py
-
-# Run the backend API server
-python -m uv run uvicorn app.main:app --reload --port 8000
-```
-*The API docs will be available at `http://localhost:8000/docs`.*
-
-### 2. Start the Frontend (Next.js)
-Open another terminal in the `/frontend` directory:
-```bash
-# Install dependencies
-npm install
-
-# Create local environment config
-echo NEXT_PUBLIC_API_URL=http://localhost:8000 > .env.local
-
-# Run Next.js server
+```sh
+cd frontend
+npm ci --legacy-peer-deps
 npm run dev
 ```
-*The portfolio page will be live at `http://localhost:3000`.*
 
----
+Open [localhost:3000](http://localhost:3000). The project cards, experience and other sections work without the chat service. Their content lives in [frontend/src/data](frontend/src/data).
 
-## AI Assistant (HireMukesh AI) Flow
+## Enable chat
 
-```mermaid
-graph TD
-    User([User Query]) --> |POST /chat| API[FastAPI endpoint]
-    API --> |Retrieve Context| Retriever[retriever.py]
-    Retriever --> |Cosine Similarity Search| VectorDB[(embeddings.json)]
-    Retriever --> |Top 4 chunks context| Prompt[System Instruction]
-    Prompt --> |Send Payload| Gemini[Gemini API]
-    Gemini --> |SSE Chunk Stream| Client[React chatbot window]
+In a second terminal, start in the repository root. The API uses Python 3.12 or newer and [uv](https://docs.astral.sh/uv/).
+
+```sh
+cd backend
+uv sync
 ```
 
-1. **Context Indexing**: Mukesh's resume facts, achievements (speech, script, adzap), and projects (LangGraph claim analyzer, CrewAI customer support, Netflix MERN) are segmented into 23 chunks.
-2. **Offline Mode**: A local precomputation script embeds chunks using `text-embedding-004` (simulated via mock seeds for local testing without key).
-3. **Similarity Retrieval**: When a recruiter posts a query (e.g., "Summarize his experience"), FastAPI gets the search query vector, performs cosine similarity calculations in Python, and retrieves the top 4 matched chunks.
-4. **LLM Synthesis**: Matched chunks are injected into the Gemini prompt context. The AI generates a customized, evidence-supported stream response, showing referencing sources back to the client.
+Create `backend/.env` from [.env.example](backend/.env.example) and replace the placeholder with a [Gemini API key](https://aistudio.google.com/). Keep the key on the server. Then run the API from `backend`.
 
-## Contact Information
-- **Email**: mukeshkumarb107@gmail.com
-- **Phone**: +91 8680834741
-- **LinkedIn**: [linkedin.com/in/mukesh-kumar-b-b57122270](https://www.linkedin.com/in/mukesh-kumar-b-b57122270)
-- **GitHub**: [github.com/MUKESH-KUMAR-BOOMINATHAN](https://github.com/MUKESH-KUMAR-BOOMINATHAN)
+```sh
+uv run uvicorn app.main:app --reload --port 8000
+```
 
+Check [the health endpoint](http://localhost:8000/health). Add this line to `frontend/.env.local` and restart the Next.js dev server.
+
+```dotenv
+NEXT_PUBLIC_API_URL=http://localhost:8000
+```
+
+The chat widget posts questions to `/api/chat`. FastAPI selects portfolio notes for context and streams Gemini’s reply back to the page. The notes are separate from the project cards. The repository includes a saved index in `backend/app/rag/embeddings.json`, so startup doesn’t require an indexing step.

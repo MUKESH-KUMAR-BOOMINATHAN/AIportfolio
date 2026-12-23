@@ -65,12 +65,11 @@ export default function Projects() {
             Selected <br /> <span className="text-accent">Works</span>
           </h2>
           <p className="text-muted max-w-sm text-sm uppercase font-bold tracking-widest leading-relaxed">
-            A showcase of AI architecture, LangGraph orchestration, and full-stack engineering.
+            From a budget tracker for my roommate to AI tools for investigating insurance claims.
           </p>
         </motion.div>
 
-        {/* 3-Column Image-Forward Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {PROJECTS.map((project, idx) => (
             <ProjectCard
               key={idx}
@@ -188,6 +187,9 @@ export default function Projects() {
                   </div>
 
                   <div className="pt-8 border-t border-white/10 flex flex-wrap gap-3">
+                    {selectedProject.demoNote && (
+                      <p className="w-full text-sm text-muted">{selectedProject.demoNote}</p>
+                    )}
                     {selectedProject.demo && (
                       <a
                         href={selectedProject.demo}
